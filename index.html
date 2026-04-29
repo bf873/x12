@@ -1,0 +1,857 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[STUDIO_NAME] — Experimental Visual Production</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-text: #0a0a0a;
+            --color-text-secondary: #5a5a5a;
+            --color-accent: #ff6b35;
+            --color-bg: #fafafa;
+            --color-border: #e8e8e8;
+            --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 5vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+
+        p {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--color-text-secondary);
+            max-width: 65ch;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        a:hover {
+            color: var(--color-text);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 5vw, 3rem);
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(250, 250, 250, 0.8);
+            border-bottom: 1px solid rgba(232, 232, 232, 0.5);
+            padding: 1.5rem 0;
+            transition: all var(--transition);
+        }
+
+        header.scrolled {
+            backdrop-filter: blur(20px);
+            background: rgba(250, 250, 250, 0.95);
+            border-bottom-color: var(--color-border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--color-text);
+        }
+
+        nav a {
+            margin-left: 2.5rem;
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            transition: color var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-text);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 800ms var(--transition) 200ms forwards;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--color-text-secondary);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 800ms var(--transition) 400ms forwards;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-visual {
+            width: 100%;
+            height: 400px;
+            margin: 4rem 0 0 0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 800ms var(--transition) 600ms forwards;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Section: The Work */
+        .work-section {
+            padding: 80px 0;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 5rem 0;
+        }
+
+        .work-copy h2 {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .work-copy p {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .work-visual {
+            height: 500px;
+            background: linear-gradient(to bottom, #e8e8e8, #f0f0f0);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .work-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 107, 53, 0.02) 50%, transparent 60%);
+        }
+
+        @media (max-width: 1024px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Section: Standards */
+        .standards-section {
+            padding: 80px 0;
+        }
+
+        .standards-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+            opacity: 0;
+        }
+
+        .standards-intro h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .standard-card {
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            background: white;
+            transition: all var(--transition);
+            opacity: 0;
+        }
+
+        .standard-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .standard-card h3 {
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .standard-card p {
+            font-size: 0.95rem;
+        }
+
+        /* Section: Collaboration */
+        .collab-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .collab-intro {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            opacity: 0;
+        }
+
+        .collab-intro h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .disciplines {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+
+        .discipline {
+            padding: 1.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            background: white;
+            transition: all var(--transition);
+            opacity: 0;
+        }
+
+        .discipline:hover {
+            border-color: var(--color-accent);
+            background: rgba(255, 107, 53, 0.02);
+        }
+
+        .discipline h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .discipline p {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .cta-container h2 {
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .cta-container p {
+            margin-bottom: 3rem;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            opacity: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            background: var(--color-accent);
+            color: white;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            opacity: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background: #ff5a1f;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(255, 107, 53, 0.25);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: 4rem 0;
+            margin-top: 6rem;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        footer h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        footer a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-meta {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            footer .container {
+                grid-template-columns: 1fr;
+            }
+            .footer-meta {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Scroll-triggered animations */
+        .fade-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 600ms var(--transition), transform 600ms var(--transition);
+        }
+
+        .fade-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal / Email form */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeInModal 300ms ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+            to {
+                opacity: 1;
+                backdrop-filter: blur(2px);
+            }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 300ms ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            transition: color var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--color-text);
+        }
+
+        .modal h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .form-submit:hover {
+            background: #ff5a1f;
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Utility */
+        .text-accent {
+            color: var(--color-accent);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--color-border);
+            margin: 3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">[STUDIO_NAME]</div>
+                <nav>
+                    <a href="#work">Work</a>
+                    <a href="#standards">Standards</a>
+                    <a href="#join">Join</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section hero" id="hero">
+        <div class="container">
+            <h1>We're building [PROJECT_NAME]</h1>
+            <p class="subtitle">An experimental visual project. Unconventional approach. High standards. Selective collaboration.</p>
+            <div class="hero-visual"></div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="section work-section fade-on-scroll" id="work">
+        <div class="container">
+            <div class="work-grid">
+                <div class="work-copy">
+                    <h2>What we're doing</h2>
+                    <p>We're not running a traditional production. We're exploring what becomes possible when a small, capable team operates with clarity and intent.</p>
+                    <p>The work is experimental. The process is lean. The tools are evolving. We use emerging technologies not because they're trendy—because they expand what we can do with fewer constraints.</p>
+                    <p>We're looking for people who think independently and execute with precision. People who see what's broken and know how to fix it.</p>
+                </div>
+                <div class="work-visual fade-on-scroll"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standards Section -->
+    <section class="section standards-section" id="standards">
+        <div class="container">
+            <div class="standards-intro fade-on-scroll">
+                <h2>What we expect</h2>
+                <p>This is not a mass-talent acquisition. We're building a small team of people who operate at a specific standard.</p>
+            </div>
+
+            <div class="standards-grid">
+                <div class="standard-card fade-on-scroll">
+                    <h3>Autonomy</h3>
+                    <p>You work independently. We don't micromanage. You identify problems and solve them without permission.</p>
+                </div>
+                <div class="standard-card fade-on-scroll">
+                    <h3>Output over process</h3>
+                    <p>We care about results. The path to get there is flexible. Bring your methods, but deliver the work.</p>
+                </div>
+                <div class="standard-card fade-on-scroll">
+                    <h3>Speed & precision</h3>
+                    <p>Lean teams move fast. We expect you to ship good work quickly, iterate based on feedback, and improve relentlessly.</p>
+                </div>
+                <div class="standard-card fade-on-scroll">
+                    <h3>Communication</h3>
+                    <p>You articulate your thinking clearly. Bad communication destroys small teams. We need people who can explain decisions and listen actively.</p>
+                </div>
+                <div class="standard-card fade-on-scroll">
+                    <h3>Continuous learning</h3>
+                    <p>The tools change. The approach evolves. You're comfortable being uncomfortable and building skills in real time.</p>
+                </div>
+                <div class="standard-card fade-on-scroll">
+                    <h3>Standards matter</h3>
+                    <p>We don't ship mediocre work. You care about quality. You know when something is good and when it isn't.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration Section -->
+    <section class="section collab-section" id="collab">
+        <div class="container">
+            <div class="collab-intro fade-on-scroll">
+                <h2>Who we're looking for</h2>
+                <p>We're open to expertise across many disciplines. If you're strong in your field and can contribute meaningfully, we want to hear from you.</p>
+            </div>
+
+            <div class="disciplines">
+                <div class="discipline fade-on-scroll">
+                    <h4>Direction</h4>
+                    <p>Creative vision, storytelling, art direction</p>
+                </div>
+                <div class="discipline fade-on-scroll">
+                    <h4>Production</h4>
+                    <p>Cinematography, lighting, technical execution</p>
+                </div>
+                <div class="discipline fade-on-scroll">
+                    <h4>Post</h4>
+                    <p>Editing, color, VFX, visual design</p>
+                </div>
+                <div class="discipline fade-on-scroll">
+                    <h4>Technology</h4>
+                    <p>Tools, automation, workflow optimization</p>
+                </div>
+                <div class="discipline fade-on-scroll">
+                    <h4>Motion</h4>
+                    <p>Animation, kinetic design, graphics</p>
+                </div>
+                <div class="discipline fade-on-scroll">
+                    <h4>Strategy</h4>
+                    <p>Project planning, problem-solving, execution</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p style="margin: 3rem auto 0; max-width: 700px; opacity: 0;" class="fade-on-scroll">Not sure if you fit? Send us a message anyway. If your work is strong and your thinking is clear, we'll find something.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section" id="join">
+        <div class="cta-container">
+            <h2 class="fade-on-scroll">Ready to contribute?</h2>
+            <p class="fade-on-scroll">Send us an email. Tell us what you do, what excites you about this work, and how you want to contribute. We'll respond to everyone who takes it seriously.</p>
+            <button class="cta-button fade-on-scroll" onclick="openModal()">Send inquiry</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div>
+                <h4>[STUDIO_NAME]</h4>
+                <p>Building experimental visual work with precision and intent.</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p><a href="mailto:[EMAIL_ADDRESS]">[EMAIL_ADDRESS]</a></p>
+            </div>
+        </div>
+        <div class="footer-meta">
+            <span>&copy; 2026 [STUDIO_NAME]. All rights reserved.</span>
+            <span>Built with intention.</span>
+        </div>
+    </footer>
+
+    <!-- Email Modal -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Send your inquiry</h3>
+            <form id="emailForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="discipline">Discipline / Role</label>
+                    <input type="text" id="discipline" name="discipline" placeholder="e.g., Director of Photography, Motion Designer" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about yourself</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal functions
+        const emailModal = document.getElementById('emailModal');
+
+        function openModal() {
+            emailModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            emailModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        emailModal.addEventListener('click', (e) => {
+            if (e.target === emailModal) {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const discipline = document.getElementById('discipline').value;
+            const message = document.getElementById('message').value;
+
+            // Create mailto link with form data
+            const subject = encodeURIComponent(`[PROJECT_NAME] - Inquiry from ${name}`);
+            const body = encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\nDiscipline: ${discipline}\n\n${message}`
+            );
+
+            window.location.href = `mailto:[EMAIL_ADDRESS]?subject=${subject}&body=${body}`;
+
+            // Reset form
+            document.getElementById('emailForm').reset();
+
+            // Close modal after brief delay
+            setTimeout(() => {
+                closeModal();
+            }, 100);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
